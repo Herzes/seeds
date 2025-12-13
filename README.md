@@ -1,28 +1,37 @@
-# 🌱 Seeds App
+import React, { useState, useEffect } from "react";
+import "./App.css";
 
-Seeds is a motivational app designed to provide teenagers and young adults with daily affirmations, modernized proverbs, and real-life examples. It helps users build resilience, confidence, and positivity through a personalized, colorful, and engaging experience.
+function App() {
+const [seed, setSeed] = useState(null);
 
----
+useEffect(() => {
+fetch("http://localhost:5000/daily-seed")
+.then(res => res.json())
+.then(data => setSeed(data));
+}, []);
 
-## ✨ Features
-- **Daily Seed**: A fresh affirmation each day with a contextual example.
-- **My Garden**: Save and collect favorite affirmations.
-- **Personalization**: AI tailors affirmations based on mood, age, or interests.
-- **Modernized Proverbs**: Classic wisdom reimagined for today’s challenges.
-- **Cloud Sync**: Secure storage of preferences, favorites, and streaks.
-- **Youthful Design**: Bright, animated UI to keep motivation engaging.
+return (
+<div className="container">
+<header>
+<h1>Today's Seed</h1>
+</header>
 
----
+{seed && (
+<section className="daily-card">
+<h2>"{seed.text}"</h2>
+<p className="example">{seed.example}</p>
+</section>
+)}
 
-## 🛠️ Tech Stack
-- **Frontend**: React (JavaScript, CSS)
-- **Backend**: Flask (Python)
-- **Database**: Firebase / MongoDB Atlas
-- **AI Integration**: NLP models (Hugging Face / OpenAI)
-- **Cloud Hosting**: Render, Heroku, AWS, or Azure
+<footer>
+<nav>
+<button>￼ Home</button>
+<button>￼ Garden</button>
+<button>⋯ More</button>
+</nav>
+</footer>
+</div>
+);
+}
 
----
-
-## 📂 Project Structure
-# seeds
-I just made the cutest affirmation app called Seeds 🌱✨ it gives you daily good vibes with translations that actually make sense to our generation lol. you can save your faves and watch your garden grow 💜 manifesting szn is HERE"
+export default App;
